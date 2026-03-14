@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 | 育脳</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f4fafb; color: #2C2C2A; line-height: 1.7; }
+
+  .header { background: #1D9E75; padding: 18px 40px; display: flex; align-items: center; gap: 20px; }
+  .header-day { font-size: 36px; font-weight: 700; color: #fff; }
+  .header-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.4); }
+  .header-title { font-size: 18px; color: #fff; font-weight: 500; }
+  .header-sub { font-size: 12px; color: #9FE1CB; margin-top: 2px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  .section { margin-bottom: 40px; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: #0F6E56; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid #1D9E75; }
+
+  /* 定義テーブル */
+  .def-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+  .def-table tr:not(:last-child) td { border-bottom: 1px solid #E1F5EE; }
+  .def-table td { padding: 14px 18px; font-size: 14px; vertical-align: top; }
+  .def-table .key { font-weight: 600; color: #0F6E56; white-space: nowrap; width: 140px; background: #f0faf6; }
+
+  /* バッジ */
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .b-teal  { background: #E1F5EE; color: #085041; }
+  .b-blue  { background: #E6F1FB; color: #0C447C; }
+  .b-purple{ background: #EEEDFE; color: #3C3489; }
+  .b-amber { background: #FAEEDA; color: #633806; }
+  .b-coral { background: #FAECE7; color: #712B13; }
+
+  /* 3カラム：シナプス */
+  .synapse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .synapse-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .synapse-head { padding: 12px 16px; text-align: center; font-weight: 700; font-size: 15px; color: #fff; }
+  .synapse-sub  { padding: 8px 16px; font-size: 11px; font-weight: 600; font-style: italic; }
+  .synapse-body { background: #fff; padding: 12px 16px; }
+  .synapse-item { font-size: 13px; padding: 9px 12px; margin-bottom: 8px; border-radius: 7px; background: #f9f9f9; border: 1px solid #eee; }
+  .synapse-item:last-child { margin-bottom: 0; }
+
+  .s-blue   .synapse-head { background: #185FA5; } .s-blue   .synapse-sub { color: #185FA5; background: #E6F1FB; }
+  .s-purple .synapse-head { background: #534AB7; } .s-purple .synapse-sub { color: #534AB7; background: #EEEDFE; }
+  .s-amber  .synapse-head { background: #BA7517; } .s-amber  .synapse-sub { color: #BA7517; background: #FAEEDA; }
+
+  /* 皮膚・口：2カラム */
+  .two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start; }
+  .info-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .info-head { padding: 10px 16px; font-weight: 700; font-size: 13px; color: #fff; }
+  .info-body { padding: 14px 16px; font-size: 13px; line-height: 1.75; }
+
+  .age-block { margin-bottom: 12px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.07); display: flex; }
+  .age-label { writing-mode: horizontal-tb; min-width: 72px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #fff; padding: 12px 8px; text-align: center; }
+  .age-content { padding: 12px 16px; font-size: 13px; line-height: 1.8; }
+
+  /* まとめ */
+  .summary-block { display: flex; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 14px; }
+  .summary-key { min-width: 120px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; padding: 20px 12px; text-align: center; }
+  .summary-val { padding: 20px 20px; font-size: 14px; line-height: 1.75; }
+
+  .footer-msg { background: #1D9E75; border-radius: 10px; padding: 16px 24px; text-align: center; color: #fff; font-size: 14px; font-style: italic; margin-top: 28px; }
+
+  @media(max-width:640px){
+    .synapse-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .header { padding: 14px 20px; }
+    .header-day { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-day">Day 2</div>
+  <div class="header-divider"></div>
+  <div>
+    <div class="header-title">育脳：脳のシナプスを育てる</div>
+    <div class="header-sub">皮膚・口からのアプローチ</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 育脳とは -->
+  <div class="section">
+    <div class="section-label">01 &nbsp;育脳とは</div>
+    <table class="def-table">
+      <tr><td class="key">定義</td><td>脳内のシナプス（神経細胞をつなぐ線路）をより多く・太く育て、情報処理をスムーズにすること</td></tr>
+      <tr><td class="key">重要期間</td><td>生まれた瞬間〜 <strong>3歳まで</strong> が急速に発達する黄金期</td></tr>
+      <tr><td class="key">育つ前提</td><td>子どもが安心・安全を感じている時（大好きなママ・パパと一緒、自宅など）</td></tr>
+      <tr><td class="key">将来の効果</td><td>記憶の整理・スムーズな思考・感情処理・集中力・やり抜く力・学習や仕事での活躍</td></tr>
+    </table>
+  </div>
+
+  <!-- シナプスが育つ3つのタイミング -->
+  <div class="section">
+    <div class="section-label">02 &nbsp;シナプスが育つ3つのタイミング</div>
+    <div class="synapse-grid">
+      <div class="synapse-card s-blue">
+        <div class="synapse-head">インプット</div>
+        <div class="synapse-sub">外の刺激を受ける時</div>
+        <div class="synapse-body">
+          <div class="synapse-item"><span class="badge b-teal">皮膚</span> 抱っこ・マッサージ・肌触り</div>
+          <div class="synapse-item"><span class="badge b-teal">口</span> 飲む・食べる・舐める</div>
+          <div class="synapse-item"><span class="badge b-teal">耳</span> 音や言葉を聞く</div>
+          <div class="synapse-item"><span class="badge b-teal">目</span> 見る・動くものを追う</div>
+        </div>
+      </div>
+      <div class="synapse-card s-purple">
+        <div class="synapse-head">アウトプット</div>
+        <div class="synapse-sub">体を動かす時</div>
+        <div class="synapse-body">
+          <div class="synapse-item"><span class="badge b-purple">手</span> 握る・つまむ・道具を使う</div>
+          <div class="synapse-item"><span class="badge b-purple">足</span> ハイハイ・歩く・ジャンプ</div>
+          <div class="synapse-item"><span class="badge b-purple">口</span> 泣く・笑う・話す</div>
+        </div>
+      </div>
+      <div class="synapse-card s-amber">
+        <div class="synapse-head">同時が最強！</div>
+        <div class="synapse-sub">インプット＋アウトプット同時</div>
+        <div class="synapse-body">
+          <div class="synapse-item">引き出しを開けて探索する</div>
+          <div class="synapse-item">一本橋こちょこちょで笑う</div>
+          <div class="synapse-item">ボールをキャッチする</div>
+          <div class="synapse-item">音楽に合わせて踊る</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 皮膚からの育脳 -->
+  <div class="section">
+    <div class="section-label">03 &nbsp;皮膚からの育脳</div>
+    <div class="two-col">
+      <div>
+        <div class="info-card" style="margin-bottom:12px">
+          <div class="info-head" style="background:#1D9E75">役割</div>
+          <div class="info-body" style="background:#E1F5EE;color:#085041">生まれて最初に育ち始める「感じる脳」。世界が安全か・愛されているかを皮膚で感じ取る（第3の脳）</div>
+        </div>
+        <div class="info-card" style="margin-bottom:12px">
+          <div class="info-head" style="background:#993C1D">不足すると…</div>
+          <div class="info-body" style="background:#FAECE7;color:#712B13">
+            ・常に不安感が強い<br>
+            ・自尊感情が低い<br>
+            ・良い人間関係が作れない<br>
+            ・周囲への関心が持てない
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-head" style="background:#0F6E56">大切なポイント</div>
+          <div class="info-body" style="background:#E1F5EE;color:#085041">皮膚は感覚を閉じられない。直接触れていない時も「その場の空気感」を24時間インプットし続けている</div>
+        </div>
+      </div>
+      <div>
+        <div class="age-block">
+          <div class="age-label" style="background:#1D9E75">0〜1歳</div>
+          <div class="age-content">
+            ・とにかくベタベタ触れ合う（抱っこ・ハグ・いい子いい子）<br>
+            ・ベビーマッサージ（服の上からOK、何もつけなくてOK）<br>
+            ・くすぐり遊び・手遊び歌（一本橋こちょこちょ など）<br>
+            ・足裏・背中など様々な皮膚刺激
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#1D9E75">1〜2歳</div>
+          <div class="age-content">
+            ・感覚遊び（粘土・スライム・水遊び・砂場）<br>
+            ・触れ合い遊び（手押し車・逆さゆらし・動物歩き）<br>
+            ・マッサージは小学生まで続けてOK
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#0F6E56">いつでも</div>
+          <div class="age-content">
+            <strong>7秒間の強い抱きしめ</strong>：叱った後・不安な時に。子どもの安心回復に効果的
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 口からの育脳 -->
+  <div class="section">
+    <div class="section-label">04 &nbsp;口からの育脳</div>
+    <div class="two-col">
+      <div>
+        <div class="info-card" style="margin-bottom:12px">
+          <div class="info-head" style="background:#993C1D">不足すると…</div>
+          <div class="info-body" style="background:#FAECE7;color:#712B13">
+            ・口呼吸<br>
+            ・歯磨き嫌い<br>
+            ・滑舌が悪い<br>
+            ・手先が不器用<br>
+            ・指しゃぶりが辞められない
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-head" style="background:#BA7517">ワンポイント</div>
+          <div class="info-body" style="background:#FAEEDA;color:#633806">
+            「吹く遊び」で口周りの筋肉が鍛えられ<br><br>
+            ・発語・滑舌の改善<br>
+            ・よだれの改善<br>
+            ・豊かな表情<br><br>
+            につながる！
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="age-block">
+          <div class="age-label" style="background:#993C1D">0〜1歳</div>
+          <div class="age-content">
+            ・顔・口周りのマッサージをたくさんする<br>
+            ・ママの口元をよく見せる（模倣で学ぶ）<br>
+            ・おもちゃや歯がためを舐めさせる（止めないで！育脳になる）<br>
+            ・笑わせること・泣かせること、両方アウトプット<br>
+            ・コップ飲みをマスターしてからストロー飲みへ
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#993C1D">1〜2歳</div>
+          <div class="age-content">
+            ・吹く遊び（ラッパ・笛・ハーモニカ）<br>
+            ・シャボン玉<br>
+            ・歌をたくさん一緒に歌う
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#993C1D">2歳〜</div>
+          <div class="age-content">
+            ・あいうべ体操（口を大きく動かす）<br>
+            ・ポッピング（舌を上顎で打ち鳴らす）<br>
+            ・ほっぺを膨らませたりすぼませたりする遊び<br>
+            ・話をたくさん聞いてあげて口からアウトプットさせる
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="section">
+    <div class="section-label">05 &nbsp;Day 2 まとめ</div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#1D9E75">育脳＝</div>
+      <div class="summary-val" style="background:#E1F5EE;color:#085041">シナプスを育てること。特別な教材は不要で、日常のスキンシップや遊びが最高の育脳</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#BA7517">皮膚から</div>
+      <div class="summary-val" style="background:#FAEEDA;color:#633806">スキンシップで「愛されている・この世界は安全」という揺るぎない土台を作る</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#993C1D">口から</div>
+      <div class="summary-val" style="background:#FAECE7;color:#712B13">たくさん泣いて笑って食べて話して、豊かな表現力と思考力を育てる</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#185FA5">今日の課題</div>
+      <div class="summary-val" style="background:#E6F1FB;color:#0C447C">背中のマッサージを実践（1回30秒・1日5回を目標）。必ず声をかけながら行う</div>
+    </div>
+    <div class="footer-msg">3歳までにどれだけシナプスを育てられるかが、お子さんへの最大のギフトになります</div>
+  </div>
+
+</div>
+</body>
+</html>

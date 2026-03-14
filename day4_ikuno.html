@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 | 育脳</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f4fafb; color: #2C2C2A; line-height: 1.7; }
+
+  .header { background: #534AB7; padding: 18px 40px; display: flex; align-items: center; gap: 20px; }
+  .header-day { font-size: 36px; font-weight: 700; color: #fff; }
+  .header-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.4); }
+  .header-title { font-size: 18px; color: #fff; font-weight: 500; }
+  .header-sub { font-size: 12px; color: #CECBF6; margin-top: 2px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 60px; }
+  .section { margin-bottom: 40px; }
+
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 8px; }
+  .sl-purple { color: #534AB7; border-bottom: 2px solid #534AB7; }
+  .sl-teal   { color: #1D9E75; border-bottom: 2px solid #1D9E75; }
+  .sl-amber  { color: #BA7517; border-bottom: 2px solid #BA7517; }
+  .sl-coral  { color: #993C1D; border-bottom: 2px solid #993C1D; }
+
+  .def-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+  .def-table tr:not(:last-child) td { border-bottom: 1px solid #EEEDFE; }
+  .def-table td { padding: 14px 18px; font-size: 14px; vertical-align: top; }
+  .def-table .key { font-weight: 600; width: 150px; background: #F4F3FE; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .b-purple { background: #EEEDFE; color: #3C3489; }
+  .b-teal   { background: #E1F5EE; color: #085041; }
+  .b-amber  { background: #FAEEDA; color: #633806; }
+  .b-coral  { background: #FAECE7; color: #712B13; }
+  .b-blue   { background: #E6F1FB; color: #0C447C; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .two-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .info-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 12px; }
+  .info-head { padding: 10px 16px; font-weight: 700; font-size: 13px; color: #fff; }
+  .info-body { padding: 14px 16px; font-size: 13px; line-height: 1.8; }
+
+  .age-block { margin-bottom: 12px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.07); display: flex; }
+  .age-label { min-width: 72px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #fff; padding: 12px 8px; text-align: center; }
+  .age-content { padding: 12px 16px; font-size: 13px; line-height: 1.8; }
+
+  .concept-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+  .concept-item { background: #fff; border-radius: 8px; border: 1px solid #CECBF6; padding: 10px 8px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  .concept-num { font-size: 18px; font-weight: 700; color: #534AB7; }
+  .concept-name { font-size: 12px; color: #2C2C2A; font-weight: 600; margin-top: 2px; }
+  .concept-ex { font-size: 10px; color: #888; margin-top: 3px; line-height: 1.4; }
+
+  .kotoba-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 16px; margin-bottom: 14px; border-left: 4px solid #534AB7; }
+  .kotoba-card h4 { font-size: 13px; font-weight: 700; color: #534AB7; margin-bottom: 8px; }
+  .kotoba-card p { font-size: 13px; color: #2C2C2A; line-height: 1.75; }
+  .example-box { background: #F4F3FE; border-radius: 7px; padding: 10px 14px; margin-top: 10px; font-size: 13px; color: #3C3489; line-height: 1.7; }
+  .before-after { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 10px; }
+  .ba-before { background: #FCEBEB; border-radius: 7px; padding: 10px 12px; font-size: 12px; color: #712B13; line-height: 1.6; }
+  .ba-arrow  { font-size: 18px; color: #aaa; text-align: center; }
+  .ba-after  { background: #E1F5EE; border-radius: 7px; padding: 10px 12px; font-size: 12px; color: #085041; line-height: 1.6; }
+
+  .summary-block { display: flex; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 14px; }
+  .summary-key { min-width: 120px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; padding: 20px 12px; text-align: center; }
+  .summary-val { padding: 20px 20px; font-size: 14px; line-height: 1.75; }
+
+  .footer-msg { background: #534AB7; border-radius: 10px; padding: 16px 24px; text-align: center; color: #fff; font-size: 14px; font-style: italic; margin-top: 28px; }
+
+  .warn-box { background: #FCEBEB; border: 1px solid #F09595; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #501313; line-height: 1.75; margin-bottom: 12px; }
+
+  @media(max-width:640px){
+    .two-col, .two-eq { grid-template-columns: 1fr; }
+    .three-col { grid-template-columns: 1fr; }
+    .concept-grid { grid-template-columns: repeat(2, 1fr); }
+    .before-after { grid-template-columns: 1fr; }
+    .ba-arrow { display: none; }
+    .header { padding: 14px 20px; }
+    .header-day { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-day">Day 4</div>
+  <div class="header-divider"></div>
+  <div>
+    <div class="header-title">育脳：耳を育てる × 言葉がけで脳をデザインする</div>
+    <div class="header-sub">6つのパーツ最後の「耳」と、育脳の正を決める「言葉がけ」</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 耳を育てる -->
+  <div class="section">
+    <div class="section-label sl-purple">01 &nbsp;耳を育てる — 聞く力を育てる</div>
+
+    <table class="def-table" style="margin-bottom:16px">
+      <tr>
+        <td class="key" style="color:#534AB7">聞く力とは</td>
+        <td>聴力（音の大小）ではなく、<strong>耳に入った言葉や音を脳内で処理・選別する力</strong>。騒がしい教室の中で先生の話だけに集中できるのが聞く力</td>
+      </tr>
+      <tr>
+        <td class="key" style="color:#534AB7">不足すると</td>
+        <td>
+          ・記憶力が育ちにくい（聴覚と記憶は密接に関係）<br>
+          ・スケジュール管理が苦手になる<br>
+          ・コミュニケーションミスが増え、切れやすくなる<br>
+          ・忘れ物・勘違いが多く自己肯定感が低くなる<br>
+          ・先生の話を聞けず学力が伸びにくい
+        </td>
+      </tr>
+      <tr>
+        <td class="key" style="color:#534AB7">育ちにくい環境</td>
+        <td>
+          集団に向けての話（1対1でない）／テレビ・音楽がつけっぱなし／小声・早口での話しかけ／マスクで口を隠す／テロップ頼みで耳から聞かない習慣
+        </td>
+      </tr>
+    </table>
+
+    <div class="two-col">
+      <div>
+        <div class="info-card">
+          <div class="info-head" style="background:#534AB7">最も重要なポイント</div>
+          <div class="info-body" style="background:#EEEDFE;color:#3C3489">
+            話し出すまでは<br>
+            <strong>1対1で目を見て話す</strong><br>
+            機会をたくさん作る<br><br>
+            ・マスクをつけない<br>
+            ・スマホを持たない<br>
+            ・雑音のない環境で<br>
+            ・大きな声でゆっくり<br>
+            ・クーイングには必ず返事する
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-head" style="background:#1D9E75">赤ちゃん言葉はOK！</div>
+          <div class="info-body" style="background:#E1F5EE;color:#085041">
+            「ワンワン」「ブーブー」などの重ね言葉は赤ちゃんが聞きやすい発音。覚え直しの心配は不要なので、どんどん使ってOK
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="age-block">
+          <div class="age-label" style="background:#534AB7">0〜1歳</div>
+          <div class="age-content">
+            ・<strong>音源探し</strong>：右・左から鈴を鳴らして「どこから聞こえるかな?」<br>
+            ・飛行機・救急車の音が聞こえたら「あれ、どこから?」と探す<br>
+            ・<strong>絵本の読み聞かせ</strong>（耳を育てる最重要アクション）<br>
+            ・物の名前をどんどん教える（分からなくても言葉にしてインプット）<br>
+            ・<strong>実況中継</strong>：「今からお料理しますよ」「お鍋に水を入れたよ」<br>
+            ・1日のスケジュールを話してあげる<br>
+            ・童謡をたくさん歌う（見えているものと関連した歌が◎）<br>
+            ・手遊び歌（多感覚の同時インプット）<br>
+            ・コール&レスポンス：名前を呼んで「はい」と手を上げてもらう
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#534AB7">2歳〜</div>
+          <div class="age-content">
+            ・<strong>素話</strong>：絵本なしでお話を聞かせる（耳だけで想像する力を育てる）<br>
+            ・<strong>内緒話・ひそひそ声</strong>：小さな声であえて話すと子どもが興味を持って寄ってくる<br>
+            ・<strong>繰り返し言ってもらう</strong>：「トマト・バナナ」→「トマト・バナナ」と2〜3語を復唱（記憶力も育つ）<br>
+            ・<strong>オノマトペ</strong>：「ふわふわ」「ザラザラ」など音で表現して音に親しむ
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 言葉がけで育つもの -->
+  <div class="section">
+    <div class="section-label sl-teal">02 &nbsp;言葉がけで育てられるもの</div>
+
+    <div class="three-col" style="margin-bottom:16px">
+      <div class="kotoba-card" style="border-left-color:#534AB7">
+        <h4 style="color:#534AB7">言語能力</h4>
+        <p>3歳までの脳は言語習得のための特殊能力を持つ。たくさん聞かせるほど脳が自動分類し、語彙・文法が豊かに育つ</p>
+      </div>
+      <div class="kotoba-card" style="border-left-color:#1D9E75">
+        <h4 style="color:#1D9E75">思考の基礎回路</h4>
+        <p>「今日も1日楽しみだね」「今日もいい1日だったね」を毎日かけ続けると、それが子どもの<strong>思考習慣</strong>になる</p>
+      </div>
+      <div class="kotoba-card" style="border-left-color:#BA7517">
+        <h4 style="color:#BA7517">セルフイメージ</h4>
+        <p>「優しいね」「大好きだよ」「生まれてきてくれてありがとう」が積み重なって自己肯定感の土台になる</p>
+      </div>
+      <div class="kotoba-card" style="border-left-color:#993C1D">
+        <h4 style="color:#993C1D">感情の扱い方</h4>
+        <p>子どもの感情に言葉で共感してあげることで感情処理回路が育つ。感情を言語化できない子が引きこもりや問題行動に走りやすい</p>
+      </div>
+      <div class="kotoba-card" style="border-left-color:#185FA5">
+        <h4 style="color:#185FA5">コミュニケーション力・非認知能力</h4>
+        <p>他者にも心があることを学ぶ。集中力・自制心などの非認知能力も基本的に言葉がけで育てる</p>
+      </div>
+      <div class="kotoba-card" style="border-left-color:#534AB7">
+        <h4 style="color:#534AB7">勉強好きな子</h4>
+        <p>「勉強しなさい」では育たない。できた瞬間に褒める、学ぶことを楽しいと感じさせる言葉がけで「勉強好き」を作れる</p>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>📚 「3000万語の格差」より</strong>：4歳までに聞く言葉の量は最大3000万語の差がある。たくさん話しかけた家庭の子は学力が高く、命令・禁止の言葉は言語習得能力を抑制するという研究結果がある。
+    </div>
+  </div>
+
+  <!-- 03 認知力を高める言葉がけ -->
+  <div class="section">
+    <div class="section-label sl-amber">03 &nbsp;認知力を高める言葉がけ</div>
+
+    <table class="def-table" style="margin-bottom:16px">
+      <tr>
+        <td class="key" style="color:#BA7517">基本</td>
+        <td>0歳から「難しすぎる」と思わず、<strong>何でも言葉にして教える</strong>。ママの語りかけが脳内で自動処理されシナプス回路が作られる</td>
+      </tr>
+      <tr>
+        <td class="key" style="color:#BA7517">「同じ同じ」言葉がけ</td>
+        <td>スーパーのりんご・おままごとのりんご・絵本のりんご→「全部りんごだね、同じだね！」。小さな子は映像記憶が優れる分、違うものとして認識しやすいので、丁寧につないであげる</td>
+      </tr>
+    </table>
+
+    <p style="font-size:13px;font-weight:600;color:#BA7517;margin-bottom:12px">小学校入学までに身につけたい「10の基礎概念」（0歳から意識してインプット）</p>
+
+    <div class="concept-grid">
+      <div class="concept-item">
+        <div class="concept-num">1</div>
+        <div class="concept-name">色</div>
+        <div class="concept-ex">赤・青・黄色・緑…</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">2</div>
+        <div class="concept-name">形</div>
+        <div class="concept-ex">丸・三角・菱形・星…</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">3</div>
+        <div class="concept-name">大小</div>
+        <div class="concept-ex">大きい・小さい</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">4</div>
+        <div class="concept-name">数</div>
+        <div class="concept-ex">数量理解が重要（3つ取って）</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">5</div>
+        <div class="concept-name">量</div>
+        <div class="concept-ex">多い・少ない・半分</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">6</div>
+        <div class="concept-name">空間認識</div>
+        <div class="concept-ex">上・下・前・後・左・右</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">7</div>
+        <div class="concept-name">比較・反対語</div>
+        <div class="concept-ex">長い↔短い　高い↔低い</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">8</div>
+        <div class="concept-name">順序</div>
+        <div class="concept-ex">1番目・2番目・3番目</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">9</div>
+        <div class="concept-name">時間</div>
+        <div class="concept-ex">昨日・今日・明日・何時</div>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">10</div>
+        <div class="concept-name">お金</div>
+        <div class="concept-ex">1円・10円・100円の概念</div>
+      </div>
+    </div>
+
+    <p style="font-size:11px;color:#888;margin-top:-6px;margin-bottom:0">※ 番号が大きいほど概念理解が難しくなる。特に時間・お金は小学校入学後もマスター途中でOK。</p>
+  </div>
+
+  <!-- 04 自己肯定感を高める言葉がけ -->
+  <div class="section">
+    <div class="section-label sl-coral">04 &nbsp;自己肯定感を高める言葉がけ</div>
+
+    <table class="def-table" style="margin-bottom:16px">
+      <tr>
+        <td class="key" style="color:#993C1D">自己肯定感とは</td>
+        <td>「自分は大丈夫、自分はOK」という感覚。0〜6歳に<strong>親から無条件に受け入れられ・認められ・愛される</strong>ことで「私は愛されている、ありのままで価値がある」という感覚が育つ</td>
+      </tr>
+      <tr>
+        <td class="key" style="color:#993C1D">認める＝</td>
+        <td>いい悪いと評価するのではなく、<strong>見たままを言葉にして止める</strong>こと。一旦認める言葉をかけることでママ自身も一呼吸できる</td>
+      </tr>
+      <tr>
+        <td class="key" style="color:#993C1D">なりたい姿は今の姿として語る</td>
+        <td>優しくなって欲しい → 「優しいね」。強くなって欲しい → 「強いね」。失敗を乗り越えて欲しい → 「ナイスチャレンジ！」。言葉がけのハードルを下げることが大切</td>
+      </tr>
+    </table>
+
+    <p style="font-size:13px;font-weight:600;color:#993C1D;margin-bottom:12px">Before → After ：言葉がけの変換例</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="before-after">
+        <div class="ba-before">😤「いつまで泣いてるの！いい加減にして！」</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-after">😊「たくさん泣くんだね。悲しくなっちゃったんだね」</div>
+      </div>
+      <div class="before-after">
+        <div class="ba-before">😤「何やってるの！」（コップをこぼした時）</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-after">😊「あら、水がこぼれちゃったね」（見たままを言葉に）</div>
+      </div>
+      <div class="before-after">
+        <div class="ba-before">😤「貸してあげなよ！意地悪だね！」</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-after">😊「貸さないんだね。貸したくないんだね」（一旦認める）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="section">
+    <div class="section-label sl-purple">05 &nbsp;Day 4 まとめ</div>
+
+    <div class="summary-block">
+      <div class="summary-key" style="background:#534AB7">耳から</div>
+      <div class="summary-val" style="background:#EEEDFE;color:#3C3489">聞く力＝学ぶ力。1対1で目を見て話す・音源探し・絵本・実況中継・童謡・素話・オノマトペを日常に。耳を育てることが頭を良くすることとイコール</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#1D9E75">認知力↑</div>
+      <div class="summary-val" style="background:#E1F5EE;color:#085041">物の名前・「同じ同じ」言葉がけ・10の基礎概念（色・形・大小・数・量・空間・比較・順序・時間・お金）を0歳から淡々とインプット</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#993C1D">自己肯定感↑</div>
+      <div class="summary-val" style="background:#FAECE7;color:#712B13">見たままを言葉にして「認める」。なりたい姿を今の姿として語る。ハードルを下げて「優しいね」「大好きだよ」を毎日かけ続ける</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#BA7517">今日の課題</div>
+      <div class="summary-val" style="background:#FAEEDA;color:#633806">①雑音なし・スマホなしで1対1のおしゃべりを実践　②10の基礎概念を意識した言葉がけ　③「見たままを認める」言葉がけを困った場面でやってみる</div>
+    </div>
+
+    <div class="footer-msg">ママの言葉が子どもの心も知能も育てる、最も強力な資源。意識して言葉がけをトレーニングしていこう</div>
+  </div>
+
+</div>
+</body>
+</html>

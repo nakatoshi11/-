@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 | 育脳</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f4fafb; color: #2C2C2A; line-height: 1.7; }
+
+  .header { background: #2C2C2A; padding: 18px 40px; display: flex; align-items: center; gap: 20px; }
+  .header-day { font-size: 36px; font-weight: 700; color: #fff; }
+  .header-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.3); }
+  .header-title { font-size: 18px; color: #fff; font-weight: 500; }
+  .header-sub { font-size: 12px; color: #B4B2A9; margin-top: 2px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 60px; }
+  .section { margin-bottom: 40px; }
+
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 8px; }
+  .sl-dark   { color: #2C2C2A; border-bottom: 2px solid #2C2C2A; }
+  .sl-teal   { color: #1D9E75; border-bottom: 2px solid #1D9E75; }
+  .sl-purple { color: #534AB7; border-bottom: 2px solid #534AB7; }
+  .sl-amber  { color: #BA7517; border-bottom: 2px solid #BA7517; }
+  .sl-coral  { color: #993C1D; border-bottom: 2px solid #993C1D; }
+
+  /* 5日間振り返り */
+  .review-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+  .review-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .review-head { padding: 10px 12px; text-align: center; font-weight: 700; font-size: 13px; color: #fff; }
+  .review-body { padding: 12px; font-size: 12px; color: #2C2C2A; line-height: 1.7; background: #fff; }
+  .review-body ul { padding-left: 14px; }
+  .review-body li { margin-bottom: 3px; }
+
+  /* 考え方カード */
+  .mindset-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mindset-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .mindset-num  { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .mindset-num-badge { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .mindset-num h3 { font-size: 14px; font-weight: 700; }
+  .mindset-body { padding: 0 16px 16px; font-size: 13px; line-height: 1.75; color: #2C2C2A; }
+  .mindset-point { background: #f4fafb; border-radius: 7px; padding: 10px 14px; margin-top: 10px; font-size: 12px; color: #555; line-height: 1.6; }
+
+  /* 成長率グラフ風 */
+  .growth-box { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 20px 24px; margin-bottom: 16px; }
+  .growth-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .growth-label { font-size: 13px; font-weight: 600; width: 100px; flex-shrink: 0; }
+  .growth-bar-wrap { flex: 1; background: #F1EFE8; border-radius: 20px; height: 28px; position: relative; overflow: hidden; }
+  .growth-bar { height: 100%; border-radius: 20px; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-size: 11px; font-weight: 700; color: #fff; }
+  .growth-desc { font-size: 11px; color: #888; width: 80px; flex-shrink: 0; text-align: right; }
+
+  /* まとめ */
+  .summary-block { display: flex; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 14px; }
+  .summary-key { min-width: 130px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #fff; padding: 18px 12px; text-align: center; line-height: 1.5; }
+  .summary-val { padding: 18px 20px; font-size: 13px; line-height: 1.8; }
+
+  .footer-msg { background: #2C2C2A; border-radius: 10px; padding: 20px 24px; text-align: center; color: #fff; font-size: 14px; line-height: 1.8; margin-top: 28px; }
+  .footer-msg strong { color: #9FE1CB; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .info-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 12px; }
+  .info-head { padding: 10px 16px; font-weight: 700; font-size: 13px; color: #fff; }
+  .info-body { padding: 14px 16px; font-size: 13px; line-height: 1.8; }
+
+  .quote-box { border-left: 4px solid #1D9E75; background: #E1F5EE; border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 13px; color: #085041; line-height: 1.75; margin-bottom: 12px; }
+
+  .road-wrap { display: flex; align-items: stretch; gap: 0; margin-bottom: 16px; }
+  .road-item { flex: 1; background: #fff; border: 1px solid #e0e0e0; padding: 16px 14px; font-size: 12px; line-height: 1.7; position: relative; }
+  .road-item:not(:first-child)::before { content: "→"; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: #ccc; }
+  .road-item h4 { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .road-item:first-child { border-radius: 10px 0 0 10px; }
+  .road-item:last-child  { border-radius: 0 10px 10px 0; }
+
+  @media(max-width:640px){
+    .review-grid { grid-template-columns: 1fr; }
+    .mindset-wrap { grid-template-columns: 1fr; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .road-wrap { flex-direction: column; }
+    .road-item:first-child { border-radius: 10px 10px 0 0; }
+    .road-item:last-child  { border-radius: 0 0 10px 10px; }
+    .road-item:not(:first-child)::before { display: none; }
+    .header { padding: 14px 20px; }
+    .header-day { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-day">Day 5</div>
+  <div class="header-divider"></div>
+  <div>
+    <div class="header-title">育脳は子どもへの最大・最高のプレゼント</div>
+    <div class="header-sub">お家育脳の最大のコツ — 4つの考え方</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 5日間振り返り -->
+  <div class="section">
+    <div class="section-label sl-dark">00 &nbsp;5日間の振り返り</div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-head" style="background:#1D9E75">Day 2</div>
+        <div class="review-body">
+          <ul>
+            <li>育脳＝シナプスを育てること</li>
+            <li>安心・安全な環境でシナプスが育つ</li>
+            <li><strong>皮膚から</strong>スキンシップで揺るぎない土台を作る</li>
+            <li><strong>口から</strong>泣く・笑う・食べるがすべてアウトプット</li>
+          </ul>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-head" style="background:#185FA5">Day 3</div>
+        <div class="review-body">
+          <ul>
+            <li><strong>目から</strong>脳内視力を育てる。追視・多感覚インプット</li>
+            <li><strong>手から</strong>第2の脳。30種類以上の動きを経験</li>
+            <li><strong>足から</strong>発達ステップ・ハイハイが最重要。集中力は足から育つ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-head" style="background:#534AB7">Day 4</div>
+        <div class="review-body">
+          <ul>
+            <li><strong>耳から</strong>聞く力＝学ぶ力。1対1・音源探し・絵本</li>
+            <li>言葉がけが育脳の正否を決める</li>
+            <li>10の基礎概念を0歳からインプット</li>
+            <li>「見たままを認める」で自己肯定感を育てる</li>
+          </ul>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-head" style="background:#BA7517">共通原則</div>
+        <div class="review-body">
+          <ul>
+            <li>インプット＋アウトプット<strong>同時</strong>が最強</li>
+            <li>6つのパーツを<strong>バランスよく</strong>育てる</li>
+            <li>継続することが何より重要</li>
+            <li>特別な教材より日常の関わりが大切</li>
+          </ul>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-head" style="background:#2C2C2A">Day 5</div>
+        <div class="review-body">
+          <ul>
+            <li>育脳を支える<strong>4つの考え方</strong></li>
+            <li>ノウハウより「マインド」が成果を決める</li>
+            <li>1日2%の成長が1年後に1350倍に</li>
+            <li>育脳はママ自身の幸せのため</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4つの考え方 -->
+  <div class="section">
+    <div class="section-label sl-teal">01 &nbsp;お家育脳を続けるための4つの考え方</div>
+    <div class="mindset-wrap">
+
+      <!-- 考え方1 -->
+      <div class="mindset-card">
+        <div class="mindset-num" style="background:#E1F5EE">
+          <div class="mindset-num-badge" style="background:#1D9E75">1</div>
+          <h3 style="color:#1D9E75">環境より大切なものはない</h3>
+        </div>
+        <div class="mindset-body">
+          <p>「孟母三遷の教え」—周りの環境が子どもの育ちに最も大きな影響を与える。</p>
+          <p style="margin-top:8px">育脳で<strong>学べる脳を作った後</strong>、どんな環境で学ばせるかも重要。</p>
+          <div class="mindset-point">
+            ただし今の時期に最も大切なのは<br>
+            <strong>子どもの環境よりもママが育脳を楽しめる環境作り</strong><br>
+            分からないことがあれば専門家に聞ける・仲間がいる環境を選ぶ
+          </div>
+        </div>
+      </div>
+
+      <!-- 考え方2 -->
+      <div class="mindset-card">
+        <div class="mindset-num" style="background:#EEEDFE">
+          <div class="mindset-num-badge" style="background:#534AB7">2</div>
+          <h3 style="color:#534AB7">育児の「悩みどころ」を知る</h3>
+        </div>
+        <div class="mindset-body">
+          <p>多くのママが<strong>悩む必要のないところで悩んでしまう</strong>。</p>
+          <p style="margin-top:8px">例：「できるのに自分でやって」→ 子どもは<em>能力的にできない</em>と言っているのではなく、甘えたいだけのことが多い。受け止めてあげると自分でやるようになる。</p>
+          <div class="mindset-point">
+            <strong>本当に悩むべき問題</strong>：子どもの発達段階に応じて<br>
+            何をしてあげたら良いかが分からないこと<br>
+            → プロに相談することが最短ルート
+          </div>
+        </div>
+      </div>
+
+      <!-- 考え方3 -->
+      <div class="mindset-card">
+        <div class="mindset-num" style="background:#FAEEDA">
+          <div class="mindset-num-badge" style="background:#BA7517">3</div>
+          <h3 style="color:#BA7517">1日24時間全てを育脳時間に</h3>
+        </div>
+        <div class="mindset-body">
+          <p>「1日5分だけ」「これをやればOK」という方法では足りない。大切なのは<strong>育脳マインドをインストール</strong>すること。</p>
+          <p style="margin-top:8px">育脳マインド＝「今この時、どんな言葉をかけたら・どんな遊びをしたらシナプスが増やせるか」を意識して働きかけること。</p>
+          <div class="mindset-point">
+            3歳まではインプットを睡眠中に整理するため<br>
+            <strong>24時間すべてが育脳</strong>になっている
+          </div>
+        </div>
+      </div>
+
+      <!-- 考え方4 -->
+      <div class="mindset-card">
+        <div class="mindset-num" style="background:#FAECE7">
+          <div class="mindset-num-badge" style="background:#993C1D">4</div>
+          <h3 style="color:#993C1D">育脳はママのため</h3>
+        </div>
+        <div class="mindset-body">
+          <p>子どものためでもあるが、<strong>実は1番はママ自身のため</strong>。</p>
+          <ul style="margin-top:8px;padding-left:16px;font-size:13px">
+            <li>毎日の育児に目標ができて子育てが何倍も幸せに</li>
+            <li>子どもの成長が明確に分かる</li>
+            <li>3歳までの育児に「悔いなし」と思える</li>
+            <li>子育てが後からどんどん楽になる</li>
+          </ul>
+          <div class="mindset-point">
+            幼少期の育脳に失敗すると<br>
+            後々大変な思いをし続けるのもママ自身
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 1日1%→2%の成長 -->
+  <div class="section">
+    <div class="section-label sl-amber">02 &nbsp;1日2%の成長が生む複利の力</div>
+
+    <div class="growth-box">
+      <div class="growth-row">
+        <div class="growth-label" style="color:#888">普通に過ごす</div>
+        <div class="growth-bar-wrap">
+          <div class="growth-bar" style="width:28%;background:#B4B2A9">1日1%</div>
+        </div>
+        <div class="growth-desc" style="color:#888">1年後 <strong>37倍</strong></div>
+      </div>
+      <div class="growth-row">
+        <div class="growth-label" style="color:#1D9E75">育脳を実践</div>
+        <div class="growth-bar-wrap">
+          <div class="growth-bar" style="width:100%;background:linear-gradient(90deg,#1D9E75,#0F6E56)">1日2%</div>
+        </div>
+        <div class="growth-desc" style="color:#1D9E75">1年後 <strong>1,350倍</strong></div>
+      </div>
+      <p style="font-size:12px;color:#888;margin-top:4px">昨日より1%多く働きかけるだけ。それが複利で積み重なると1年後に圧倒的な差が生まれる。</p>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <div class="info-head" style="background:#2C2C2A">3種類の学ぶ人</div>
+        <div class="info-body" style="background:#F1EFE8">
+          <p style="margin-bottom:8px;font-size:12px;color:#666">（石田典子「なぜ差がつくのか」より）</p>
+          <p>❶ 学んでいるように見えるが<strong>学べていない</strong>人</p>
+          <p>❷ 授業・仕事中<strong>だけ</strong>学ぶ人</p>
+          <p>❸ 寝ている時以外、<strong>日常全てが学びになっている人</strong></p>
+          <div class="mindset-point" style="margin-top:10px">育脳で目指すのは❸の子ども。そのためにママが❸の視点で働きかけ続ける</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-head" style="background:#1D9E75">楽に続けるための奥義</div>
+        <div class="info-body" style="background:#E1F5EE;color:#085041">
+          <p><strong>「当たり前の環境」に入ること</strong></p>
+          <p style="margin-top:8px">1人で頑張ると疲れて投げやりになる。みんなで育脳する環境があれば自然と継続できる。</p>
+          <ul style="margin-top:10px;padding-left:16px;font-size:13px">
+            <li>他のママの悩みが励みになる</li>
+            <li>分からない時にすぐ聞ける</li>
+            <li>チャレンジを共有し合える</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2つの道 -->
+  <div class="section">
+    <div class="section-label sl-purple">03 &nbsp;あなたの前にある2つの道</div>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="info-head" style="background:#888">道① 1人で頑張る</div>
+        <div class="info-body" style="background:#F1EFE8">
+          <p>分からなくなったらネット検索・本・ママ友に相談。</p>
+          <p style="margin-top:8px;color:#993C1D">→ 普通のママで普通の子どもが育つ。ただし独学ではつまづいた時にそのまま放置になりやすく、気づいたら3歳になっていることが多い。</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-head" style="background:#1D9E75">道② アドバイザーと仲間と共に</div>
+        <div class="info-body" style="background:#E1F5EE;color:#085041">
+          <p>検索迷子にならず、今の子どもにジャストフィットする取り組みを毎日実践。</p>
+          <p style="margin-top:8px"><strong>→ 3歳以降、勝手に学び吸収していく脳を作れる。「頭だけは育てた」という揺るぎない信頼感を持って子育てできる。</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="section">
+    <div class="section-label sl-dark">04 &nbsp;Day 5 まとめ ／ 5日間の結論</div>
+
+    <div class="summary-block">
+      <div class="summary-key" style="background:#1D9E75">環境作り</div>
+      <div class="summary-val" style="background:#E1F5EE;color:#085041">育脳を楽しみながら継続できる環境を作ることが最優先。1人で頑張らず、分かる人に聞き、仲間と一緒に進む</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#534AB7">悩みどころ</div>
+      <div class="summary-val" style="background:#EEEDFE;color:#3C3489">悩む必要がないところで悩まない。本当に悩むべきは「発達段階に応じて何をしてあげたら良いか分からない」こと</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#BA7517">24時間育脳</div>
+      <div class="summary-val" style="background:#FAEEDA;color:#633806">育脳マインドをインストールして日常全てを育脳時間に。1日2%の成長が複利で1年後に1,350倍の差を生む</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#993C1D">育脳はママのため</div>
+      <div class="summary-val" style="background:#FAECE7;color:#712B13">子どものためでもあるが何より自分のため。3歳までの育児に「悔いなし」と思えることがママ自身の幸せに直結する</div>
+    </div>
+
+    <div class="quote-box" style="margin-top:20px">
+      <strong>「子どもの脳は今日が1番発達する日」</strong><br>
+      これまでは関係ない。育脳を学んだ今が始めるベストタイミング。<br>
+      お子さんの可能性を最大限伸ばしてあげたいママは、子どもと一緒に自分も成長していきましょう。
+    </div>
+
+    <div class="footer-msg">
+      育脳は一生に一度の、最も価値ある仕事。<br>
+      <strong>歯磨きするように、毎日の習慣にしていきましょう。</strong><br>
+      <span style="font-size:12px;color:#B4B2A9;margin-top:6px;display:block">Day2〜Day5で学んだこと：皮膚・口・目・手・足・耳 × 言葉がけ ＝ お家育脳の全て</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 | 育脳</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f4fafb; color: #2C2C2A; line-height: 1.7; }
+
+  .header { background: #185FA5; padding: 18px 40px; display: flex; align-items: center; gap: 20px; }
+  .header-day { font-size: 36px; font-weight: 700; color: #fff; }
+  .header-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.4); }
+  .header-title { font-size: 18px; color: #fff; font-weight: 500; }
+  .header-sub { font-size: 12px; color: #B5D4F4; margin-top: 2px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 60px; }
+  .section { margin-bottom: 40px; }
+
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 8px; }
+  .sl-blue   { color: #185FA5; border-bottom: 2px solid #185FA5; }
+  .sl-purple { color: #534AB7; border-bottom: 2px solid #534AB7; }
+  .sl-amber  { color: #BA7517; border-bottom: 2px solid #BA7517; }
+
+  .def-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+  .def-table tr:not(:last-child) td { border-bottom: 1px solid #E6F1FB; }
+  .def-table td { padding: 14px 18px; font-size: 14px; vertical-align: top; }
+  .def-table .key { font-weight: 600; width: 140px; background: #EEF6FD; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .b-blue   { background: #E6F1FB; color: #0C447C; }
+  .b-purple { background: #EEEDFE; color: #3C3489; }
+  .b-amber  { background: #FAEEDA; color: #633806; }
+  .b-coral  { background: #FAECE7; color: #712B13; }
+  .b-teal   { background: #E1F5EE; color: #085041; }
+  .b-red    { background: #FCEBEB; color: #501313; }
+
+  /* 3カラムグリッド */
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .part-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .part-head { padding: 12px 16px; text-align: center; font-weight: 700; font-size: 15px; color: #fff; }
+  .part-sub  { padding: 8px 16px; font-size: 11px; font-weight: 600; font-style: italic; }
+  .part-body { background: #fff; padding: 12px 16px; }
+  .part-item { font-size: 13px; padding: 9px 12px; margin-bottom: 8px; border-radius: 7px; background: #f9f9f9; border: 1px solid #eee; line-height: 1.6; }
+  .part-item:last-child { margin-bottom: 0; }
+
+  .c-blue   .part-head { background: #185FA5; } .c-blue   .part-sub { color: #185FA5; background: #E6F1FB; }
+  .c-purple .part-head { background: #534AB7; } .c-purple .part-sub { color: #534AB7; background: #EEEDFE; }
+  .c-amber  .part-head { background: #BA7517; } .c-amber  .part-sub { color: #BA7517; background: #FAEEDA; }
+
+  /* 2カラム */
+  .two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start; }
+
+  .info-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 12px; }
+  .info-head { padding: 10px 16px; font-weight: 700; font-size: 13px; color: #fff; }
+  .info-body { padding: 14px 16px; font-size: 13px; line-height: 1.8; }
+
+  .age-block { margin-bottom: 12px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,0.07); display: flex; }
+  .age-label { min-width: 72px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #fff; padding: 12px 8px; text-align: center; }
+  .age-content { padding: 12px 16px; font-size: 13px; line-height: 1.8; }
+
+  /* まとめ */
+  .summary-block { display: flex; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 14px; }
+  .summary-key { min-width: 120px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; padding: 20px 12px; text-align: center; }
+  .summary-val { padding: 20px 20px; font-size: 14px; line-height: 1.75; }
+
+  .footer-msg { background: #185FA5; border-radius: 10px; padding: 16px 24px; text-align: center; color: #fff; font-size: 14px; font-style: italic; margin-top: 28px; }
+
+  .warn-box { background: #FCEBEB; border: 1px solid #F09595; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #501313; line-height: 1.75; margin-bottom: 12px; }
+  .warn-box strong { color: #A32D2D; }
+
+  @media(max-width:640px){
+    .three-col { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .header { padding: 14px 20px; }
+    .header-day { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-day">Day 3</div>
+  <div class="header-divider"></div>
+  <div>
+    <div class="header-title">育脳：目・手・足からのアプローチ</div>
+    <div class="header-sub">6つのパーツのうち「目・手・足」を深掘りする</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 目を育てる -->
+  <div class="section">
+    <div class="section-label sl-blue">01 &nbsp;目を育てる</div>
+
+    <table class="def-table" style="margin-bottom:16px">
+      <tr><td class="key" style="color:#185FA5">見る力とは</td><td>視力（遠くのある一点を見る力）だけでなく、目からインプットした視覚情報を<strong>脳内で処理する力（脳内視力）</strong>のこと。距離感・立体感・記憶・思考・推理もすべて「見る力」</td></tr>
+      <tr><td class="key" style="color:#185FA5">不足すると</td><td>視野が狭い／方向感覚が弱い／教科書が読みにくい／運動（距離感・キャッチ）が苦手／思い込みが強くありのままを見られない／情緒・好奇心が育ちにくい</td></tr>
+      <tr><td class="key" style="color:#185FA5">大切なポイント</td><td>視線を動かし、色々なものを見る。同時に触れる・音を聞くなど<strong>多感覚から同時にインプットする</strong>経験がとても重要</td></tr>
+    </table>
+
+    <div class="two-col">
+      <div>
+        <div class="info-card">
+          <div class="info-head" style="background:#A32D2D">スマホ・動画に注意</div>
+          <div class="info-body" style="background:#FCEBEB;color:#501313">
+            ・赤ちゃんは強い<strong>光の刺激</strong>を見ているだけで、音声はほぼ入らない<br>
+            ・動画は一方通行でコミュニケーション力が育たない<br>
+            ・2D映像の過剰摂取は立体感覚の発達に悪影響<br>
+            ・刺激が強すぎて脳が慣れ、中毒になりやすい<br><br>
+            <strong>見せるなら2歳〜、ママが一緒に声かけしながら1回30分×1〜2回まで</strong>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="age-block">
+          <div class="age-label" style="background:#185FA5">0歳〜</div>
+          <div class="age-content">
+            ・30cm程度の距離でママの笑顔をたくさん見せる<br>
+            ・おもちゃを動かして目で<strong>追視</strong>させる（横・縦・ぐるぐる）<br>
+            ・いないいないばあ（視覚＋聴覚の同時インプット）<br>
+            ・興味を引くおもちゃを置く。色・形の名前を同時に言葉で伝える<br>
+            ・文字・数字も記号として普通にインプットしてOK<br>
+            ・お座りできたらボールをコロコロ転がすキャッチボール
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#185FA5">1歳〜</div>
+          <div class="age-content">
+            ・本物・絵本・おもちゃなど「同じりんご」をつなぐ（シナプス回路の接続）<br>
+            ・色合わせ遊び（同じ色のものをまとめる）<br>
+            ・おもちゃ隠し（紙コップ3つで記憶力と見る力を育てる）<br>
+            ・積み木・ブロック・パズル（目と手の協調）
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#185FA5">2歳〜</div>
+          <div class="age-content">
+            ・上を見上げる・下を見下ろす動きを意識（視野を広げる）<br>
+            ・キャッチボール（飛んでくるものを距離感で捉える）<br>
+            ・ゴミ拾い・靴を揃えるなど目を使うお手伝い<br>
+            ※子どもの視野は大人の約60%（左右90°・上下70°）と狭い。顔ごと大きく動かす動きも重要
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 手を育てる -->
+  <div class="section">
+    <div class="section-label sl-purple">02 &nbsp;手を育てる</div>
+
+    <table class="def-table" style="margin-bottom:16px">
+      <tr><td class="key" style="color:#534AB7">手とは</td><td>「第2の脳」と呼ばれる。手先を動かすだけで脳の血流が<strong>2〜3割アップ</strong>。道具を使い文字を書くことは人間と動物の決定的な違い</td></tr>
+      <tr><td class="key" style="color:#534AB7">不足すると</td><td>手先が不器用／文字を書くのが苦手／握力（バイタリティ）が弱い／想像力・集中力が育たない／スポーツが苦手／何でも口に入れてしまう（いつまでも口が手の代わり）</td></tr>
+      <tr><td class="key" style="color:#534AB7">手の動き</td><td>落とす・つまむ・ちぎる・破る・入れる・押す・引っ張る・振る・叩く・投げる・積む・並べる・転がす・運ぶ・移す・はめる・挟む・ねじる・回す・切る・書く・塗る・拭く・絞る・折る・洗う・弾く など30種類以上</td></tr>
+    </table>
+
+    <div class="two-col">
+      <div>
+        <div class="info-card">
+          <div class="info-head" style="background:#534AB7">握力の重要性</div>
+          <div class="info-body" style="background:#EEEDFE;color:#3C3489">
+            握力＝<strong>バイタリティ</strong><br><br>
+            ・手をつなぎ続けられる<br>
+            ・縄跳び・跳び箱・テニス・野球など<br>
+            　ほぼすべてのスポーツの基礎<br>
+            ・現代は身の回りが自動化され<br>
+            　手の力を使う機会が激減している
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="age-block">
+          <div class="age-label" style="background:#534AB7">0歳〜</div>
+          <div class="age-content">
+            ・把握反射を活用して握らせる→離す→また握らせる<br>
+            ・小さなボーロをつまむ・新聞や花をちぎる・破く<br>
+            ・積み木を崩す（0歳は崩すのが遊び）<br>
+            ・ボールを転がす
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#534AB7">1歳〜</div>
+          <div class="age-content">
+            ・お絵かき（殴り書き）をどんどんさせる<br>
+            ・落とす・投げる（投げてもいいものを渡して練習）<br>
+            ・入れる（ストロー差し・箱に入れる）<br>
+            ・コップからコップへ移す（1歳半〜）<br>
+            ・型はめ・ペグ差し・積み木・ブロック遊び
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#534AB7">2歳〜</div>
+          <div class="age-content">
+            ・折り紙（半分に折るところから）<br>
+            ・ジグソーパズル・絵合わせカード（目と手の協調）<br>
+            ・お手伝い：洗濯物を畳む・テーブルを拭く・雑巾を絞る・お米を洗う<br>
+            ※お手伝いで「手を使うことで人の役に立つ」という思考も育てる
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 足を育てる -->
+  <div class="section">
+    <div class="section-label sl-amber">03 &nbsp;足を育てる</div>
+
+    <table class="def-table" style="margin-bottom:16px">
+      <tr><td class="key" style="color:#BA7517">足とは</td><td>体を支える土台。自分の体を移動させる手段。集中して座り続けられる時間は<strong>歩き続けられる時間とイコール</strong></td></tr>
+      <tr><td class="key" style="color:#BA7517">不足すると</td><td>好奇心が弱い／めんどくさがりになる／運動が苦手／気力・体力が育たない／体幹が弱く長時間椅子に座れない／集中力が続かない／食事中も遊び歩く</td></tr>
+      <tr><td class="key" style="color:#BA7517">目安</td><td>小学校の授業は<strong>45分間</strong>。入学までに45分間歩き続けられる足を育てておく必要がある</td></tr>
+    </table>
+
+    <div style="margin-bottom:16px">
+      <p style="font-size:13px;font-weight:600;color:#BA7517;margin-bottom:10px">0歳〜：発達ステップを丁寧に踏む（順番が大切）</p>
+      <div style="background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 1px 6px rgba(0,0,0,0.07);font-size:13px;line-height:2">
+        仰向けで手足を上げる
+        → <span class="badge b-amber">寝返り</span>
+        → <span class="badge b-amber">うつ伏せ</span>
+        → <span class="badge b-amber">ずり這い</span>
+        → <span class="badge b-amber">お座り</span>
+        → <span class="badge b-amber">ハイハイ</span>
+        → <span class="badge b-amber">高這い（くまさん歩き）</span>
+        → <span class="badge b-amber">捕まり立ち</span>
+        → <span class="badge b-amber">伝え歩き</span>
+        → <span class="badge b-amber">1人立ち</span>
+        → <span class="badge b-amber">歩行</span>
+      </div>
+      <div class="warn-box" style="margin-top:10px">
+        <strong>⚠️ サポートしなくて良いステップ：</strong>お座り・捕まり立ち・伝え歩き・1人立ち<br>
+        必要な筋肉が育つ前に座らせたり立たせたりすると、筋肉の正常な発達を妨げる場合がある
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="info-card">
+          <div class="info-head" style="background:#BA7517">ママのよくある勘違い</div>
+          <div class="info-body" style="background:#FAEEDA;color:#633806">
+            ❌「歩くと疲れるから車で連れていく」<br><br>
+            ✅ 歩かないから疲れやすい。たくさん歩くことで…<br>
+            ・筋力アップ<br>
+            ・脳が活性化し記憶力アップ<br>
+            ・自律神経が整う<br>
+            ・集中力・忍耐力アップ<br>
+            ・規則正しい生活習慣が育つ
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="age-block">
+          <div class="age-label" style="background:#BA7517">0歳〜</div>
+          <div class="age-content">
+            ・足のマッサージ（どの段階でも続ける）<br>
+            ・うつ伏せの練習（自分でできるまで時間を作る）<br>
+            ・寝返りのサポート（苦手な方向を2倍練習）<br>
+            ・<strong>ハイハイをできるだけたくさんさせる</strong>（競争・トンネル・サーキット）
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#BA7517">1歳〜</div>
+          <div class="age-content">
+            ・とにかくお散歩にたくさん出かける<br>
+            ・登り降り（ソファ・椅子・テーブル）をしたいだけさせる<br>
+            ・<strong>階段の登り降り</strong>は特に重要（マンション住まいなら意識的に外へ）
+          </div>
+        </div>
+        <div class="age-block">
+          <div class="age-label" style="background:#BA7517">2歳〜</div>
+          <div class="age-content">
+            ・マスキングテープの線の上を歩く<br>
+            ・ジャンプ（高いところから飛び降りる・飛び越える）<br>
+            ・走る・片足立ち・くるっと回る<br>
+            ・蹴る・足を使う遊びを意識的に取り入れる
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="section">
+    <div class="section-label sl-blue">04 &nbsp;Day 3 まとめ</div>
+
+    <div class="summary-block">
+      <div class="summary-key" style="background:#185FA5">目から</div>
+      <div class="summary-val" style="background:#E6F1FB;color:#0C447C">視力だけでなく「脳内視力」を育てる。追視・多感覚同時インプット・リアルな経験を積み重ねる。動画・スマホは2歳以降から慎重に</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#534AB7">手から</div>
+      <div class="summary-val" style="background:#EEEDFE;color:#3C3489">手は第2の脳。30種類以上の手の動きをどんどん経験させる。握力と手先の器用さ、両方を意識して育てる</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#BA7517">足から</div>
+      <div class="summary-val" style="background:#FAEEDA;color:#633806">発達ステップを丁寧に踏む。ハイハイをたくさんさせる。歩く・登る・ジャンプを日常に。集中力・体幹・やり抜く力は足から育つ</div>
+    </div>
+    <div class="summary-block">
+      <div class="summary-key" style="background:#0F6E56">今日の課題</div>
+      <div class="summary-val" style="background:#E1F5EE;color:#085041">目からの育脳「追視」をやってみる。おもちゃや風船を横・縦・ぐるぐると動かし、お子さんの目が動いていることを確認しながら実践</div>
+    </div>
+
+    <div class="footer-msg">6つのパーツをバランスよく育てることが、頭・心・体の土台を作る最大のギフト</div>
+  </div>
+
+</div>
+</body>
+</html>
